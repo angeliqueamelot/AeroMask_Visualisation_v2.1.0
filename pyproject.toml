@@ -1,0 +1,31 @@
+[project]
+name = "aeromask-visualization"
+version = "2.0.0"
+description = "This software aims to read and display data from mat files acquired via the data acquisition software of the AeroMask"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "h5py>=3.16.0",
+    "markdown>=3.10.2",
+    "mytextgrid>=0.10.0",
+    "numpy>=2.4.3",
+    "numpydantic>=1.8.0",
+    "praat-parselmouth>=0.4.7",
+    "pydantic>=2.12.5",
+    "pyqtgraph>=0.14.0",
+    "pyside6>=6.10.2",
+    "scipy>=1.17.1",
+    "sounddevice>=0.5.5",
+    "tomlkit>=0.15.0",
+    "types-markdown>=3.10.2.20260518",
+]
+
+[tool.pyrefly]
+infer-with-first-use = false
+
+[dependency-groups]
+dev = [
+  "prek>=0.3.5",
+  "pyrefly>=0.62.0",
+  "ruff>=0.15.5",
+]

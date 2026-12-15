@@ -1,0 +1,18 @@
+--- WELCOME TO THE AEROMASK VIEWER ---
+
+Please follow these 3 steps to start the application:
+
+STEP 1: EXTRACT THE FOLDER
+If you are reading this inside a downloaded .zip file, you MUST "Extract" or "Unzip" the entire folder to your computer first. The app will not run from inside a zip archive!
+
+STEP 2: LAUNCH THE APP
+Windows: Double-click "Run_AeroMask_Viewer.bat"
+Mac: Double-click "Run_AeroMask_Viewer.command" (You may need to right-click and select "Open" the very first time).
+Linux: Run "Run_AeroMask_Viewer.sh" in your terminal.
+
+Important Setup Note: The very first time you launch the app on ANY operating system, the script will ask if you want to install "uv" (our background engine). Type 'Y' and press Enter. It only happens once!
+
+STEP 3: READ THE MANUAL
+While this application offers many familiar features from the original MATLAB prototype, some workflows behave differently. We highly recommend reading the manual to understand how data is passed between tabs and how to use hidden shortcuts.
+
+Once the app is open, click "Help" -> "User Guide" at the top of the screen to read the fully formatted manual! (Alternatively, you can open the README.md file in this folder).
