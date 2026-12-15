@@ -17,6 +17,7 @@ from utils.models.data_model import ChannelExportPayload
 from utils.models.data_model import VisualizationExportPayload
 import numpy as np
 import sounddevice as sd
+from utils.logic.audio_logic import play_audio_data
 from typing import TYPE_CHECKING
 from PySide6.QtCore import Qt, QObject, Signal
 import pyqtgraph as pg
@@ -88,7 +89,6 @@ class MeasureController:
             self._toggle_textgrid_display
         )
         self.view.table_widget.save_requested.connect(self._trigger_save_csv)
-        
 
     def receive_visualization_data(self, payload: VisualizationExportPayload):
         """Receives data and orchestrates the safe import and rendering pipeline."""
@@ -333,10 +333,12 @@ class MeasureController:
         process_btn.setEnabled(True)
 
     def play_microphone(self):
-        mic_data = self.view.measure_graphs_widget.microphone_channel_graph.original_data
+        mic_data = (
+            self.view.measure_graphs_widget.microphone_channel_graph.original_data
+        )
         if mic_data.is_empty() or mic_data.rate <= 0:
             return
-        sd.play(mic_data.data, samplerate=mic_data.rate)
+        play_audio_data(mic_data.data, samplerate=mic_data.rate)
 
     def stop_playback(self):
         sd.stop()
