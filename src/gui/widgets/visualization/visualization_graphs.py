@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 import pyqtgraph as pg
 import sounddevice as sd
 import numpy as np
+from utils.logic.audio_logic import play_audio_data
 from utils.gui.layout_utils import add_widgets_to_layout
 from utils.enums.text_enum import AppButtonText
 from gui.widgets.shared.graphs_widget import GraphWidget
@@ -110,9 +111,9 @@ class ChannelGraphWidget(GraphWidget):
     def play_graph_data_as_sound(self):
         self.stop_any_graph_data_read_as_sound_and_animation()
 
-        sd.play(
+        play_audio_data(
             self.get_viewed_y_data_from_graph_viewbox(),
-            self.original_data.rate,
+            samplerate=self.original_data.rate,
         )
 
         self.__play_graph_parsing_animation(
